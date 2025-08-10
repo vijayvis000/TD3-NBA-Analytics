@@ -1,0 +1,169 @@
+// Deep3 Analytics Hub - Single-file React component
+// Default export: Deep3AnalyticsHub
+// Tech: React + TailwindCSS + Recharts + react-player
+// Usage: Drop this component into a React app (Vite/Next.js). Ensure Tailwind is configured.
+// Install dependencies:
+// npm install recharts react-player
+
+import React from 'react';
+import ReactPlayer from 'react-player';
+import {
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  Tooltip,
+  ResponsiveContainer,
+} from 'recharts';
+
+// Sample data — replace with API-driven data
+const scoringData = [
+  { name: 'Points pr shot', val: 1.37 },
+  { name: 'Up quater', val: 1.15 },
+  { name: 'In pan', val: 1.06 },
+  { name: 'in half', val: 1.06 },
+];
+
+const shotPoints = [
+  { x: 40, y: 20, made: true },
+  { x: 60, y: 10, made: false },
+  { x: 55, y: 50, made: true },
+  { x: 30, y: 35, made: true },
+  { x: 70, y: 65, made: false },
+  { x: 20, y: 60, made: true },
+];
+
+export default function Deep3AnalyticsHub() {
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-slate-900 to-slate-800 text-slate-100 p-6">
+      <header className="flex items-center justify-between mb-6">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center shadow">
+            <svg className="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 3v10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M8 7a4 4 0 008 0" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
+          <h1 className="text-2xl font-bold">The Deep 3 Analytics Hub</h1>
+        </div>
+        <nav className="space-x-4 opacity-80">
+          <a className="hover:underline cursor-pointer">Home</a>
+          <a className="hover:underline cursor-pointer">About</a>
+        </nav>
+      </header>
+
+      {/* Search */}
+      <div className="mb-6">
+        <input
+          className="w-full max-w-3xl p-3 rounded bg-slate-700 placeholder-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          placeholder="Search player, game, or topic..."
+        />
+      </div>
+
+      {/* Top grid */}
+      <div className="grid grid-cols-12 gap-6">
+        {/* Podcast Clip */}
+        <div className="col-span-12 lg:col-span-5 bg-slate-800 p-4 rounded-xl shadow">
+          <h2 className="text-lg font-semibold mb-3">Podcast Clip</h2>
+          <div className="rounded bg-slate-900 p-3">
+            {/* Replace url with actual clip URL or blob */}
+            <ReactPlayer
+              url={"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"}
+              controls
+              width="100%"
+            />
+            <blockquote className="mt-3 text-slate-300 italic">"Anthony Edwards is on a hot streak right now"</blockquote>
+            <div className="mt-2 text-sm text-slate-400">Transcript snippet with highlighted keywords...</div>
+          </div>
+        </div>
+
+        {/* Player Performance */}
+        <div className="col-span-12 lg:col-span-7 bg-slate-800 p-4 rounded-xl shadow">
+          <h2 className="text-lg font-semibold mb-3">Player Performance</h2>
+          <div className="flex flex-col lg:flex-row gap-4">
+            {/* Shot chart placeholder */}
+            <div className="flex-1 bg-slate-900 p-3 rounded">
+              <div className="text-sm font-medium mb-2">Anthony Edwards — This Season</div>
+              <div className="w-full h-44 bg-gradient-to-b from-slate-800 to-slate-900 rounded flex items-center justify-center">
+                <ShotChart points={shotPoints} />
+              </div>
+            </div>
+
+            {/* Scoring efficiency barchart */}
+            <div className="w-56 bg-slate-900 p-3 rounded">
+              <div className="text-sm font-medium mb-2">Scoring Efficiency</div>
+              <div style={{ width: '100%', height: 140 }}>
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={scoringData} layout="vertical" margin={{ top: 5, right: 5, left: 5, bottom: 5 }}>
+                    <XAxis type="number" hide />
+                    <YAxis dataKey="name" type="category" width={80} />
+                    <Tooltip />
+                    <Bar dataKey="val" radius={[6, 6, 6, 6]} />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Contextual Storyline */}
+        <div className="col-span-12 lg:col-span-7 bg-slate-800 p-4 rounded-xl shadow">
+          <h2 className="text-lg font-semibold mb-3">Contextual Storyline</h2>
+          <div className="bg-slate-900 p-4 rounded">
+            <h3 className="text-xl font-semibold mb-2">This performance ranks 3rd in clutch-time scoring this season</h3>
+            <p className="text-slate-300">In a 1-point contest against the Bucks, Anthony Edwards scored 10 points in the final 2 minutes, helping the T'Wolves secure a crucial victory.</p>
+          </div>
+        </div>
+
+        {/* Player Comparison */}
+        <div className="col-span-12 lg:col-span-5 bg-slate-800 p-4 rounded-xl shadow">
+          <h2 className="text-lg font-semibold mb-3">Player Comparison</h2>
+          <div className="bg-slate-900 p-4 rounded">
+            <div className="flex items-center gap-3 mb-3">
+              <img src="https://via.placeholder.com/80" alt="Edwards" className="w-20 h-20 rounded" />
+              <div>
+                <div className="font-semibold">Anthony Edwards</div>
+                <div className="text-sm text-slate-400">PPG • Usage • TS%</div>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <img src="https://via.placeholder.com/80" alt="Tatum" className="w-20 h-20 rounded" />
+              <div>
+                <div className="font-semibold">Jayson Tatum</div>
+                <div className="text-sm text-slate-400">PPG • Usage • TS%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer className="mt-8 text-sm text-slate-500">Prototype • Built for pitching to The Deep 3 — replace placeholders with live data & media</footer>
+    </div>
+  );
+}
+
+function ShotChart({ points = [] }) {
+  // Simple SVG shot chart renderer — replace with D3 or Canvas for production
+  return (
+    <svg viewBox="0 0 200 120" width="100%" height="100%" className="rounded">
+      {/* Court background */}
+      <rect x="0" y="0" width="200" height="120" rx="8" fill="transparent" />
+      <g transform="translate(0,0)">
+        {/* Hoop */}
+        <circle cx="100" cy="12" r="4" fill="#111827" opacity="0.6" />
+        {/* Shots */}
+        {points.map((p, i) => (
+          <circle
+            key={i}
+            cx={(p.x / 100) * 200}
+            cy={(p.y / 100) * 120}
+            r={4}
+            fill={p.made ? '#60a5fa' : '#fca5a5'}
+            opacity={0.95}
+          />
+        ))}
+      </g>
+    </svg>
+  );
+}
